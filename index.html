@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tampere for visitors</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1d24);--ink:light-dark(#12232b,#e9f0f2);--soft:light-dark(#55656c,#9fb2b9);--lake:#0f3d4c;--brick:#b5402a;--line:light-dark(#e3e8ea,#22363f);--card:light-dark(#f4f7f8,#14272f)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--lake);color:#fff;padding:max(28px,env(safe-area-inset-top)) max(5vw,16px) 24px}
+h1{font:800 clamp(32px,8vw,52px)/1.05 Archivo,system-ui,sans-serif;margin:0 0 12px;max-width:16ch}
+header .intro{max-width:62ch;margin:0;color:#d6e6eb}
+header .intro p{margin:0 0 8px}
+#map{height:52vh;min-height:300px;background:#cfdde2}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:500;scrollbar-width:none}
+nav button{flex:none;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:8px}
+nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav i,.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+main{padding:8px max(5vw,16px) 40px;max-width:1240px;margin:0 auto}
+section h2{font:700 26px/1.1 Archivo,sans-serif;margin:32px 0 12px;display:flex;align-items:center;gap:10px}
+section h2 .dot{width:14px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+article{background:var(--card);border-radius:14px;padding:16px 18px;scroll-margin-top:80px;border:2px solid transparent}
+article.on{border-color:var(--brick)}
+article h3{font:700 19px/1.2 Archivo,sans-serif;margin:0 0 6px}
+article p{margin:0 0 8px}
+article ul{margin:0 0 8px;padding-left:20px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts a,.acts button{font:600 14px Inter,sans-serif;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;text-decoration:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.acts .go{background:var(--brick);border-color:var(--brick);color:#fff}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px) max(32px,env(safe-area-inset-bottom));color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+footer button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--lake);color:#fff;cursor:pointer}
+#qr{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:2000;padding:16px}
+#qr.open{display:grid}
+#qr div{background:#fff;color:#12232b;border-radius:16px;padding:24px;text-align:center;max-width:360px}
+#qr img{width:260px;max-width:100%;image-rendering:pixelated}
+#qr p{margin:8px 0;word-break:break-all;font-size:14px}
+.pin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.leaflet-popup-content{font:15px/1.4 Inter,sans-serif}
+.leaflet-popup-content b{font-family:Archivo,sans-serif}
+.err{background:#fde8e4;color:#5a1a10;padding:16px;border-radius:12px;margin:16px 0}
+button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+@media print{#map,nav,footer button{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Tampere for visitors</h1>
+  <div class="intro" id="intro"><p>Loading the guide…</p></div>
+</header>
+<div id="map" role="region" aria-label="Map"></div>
+<nav id="filters" aria-label="Categories"></nav>
+<main id="list"></main>
+<footer>
+  <span id="updated"></span>
+  <button id="qrbtn" type="button">Show QR code</button>
+</footer>
+<div id="qr" role="dialog" aria-modal="true" aria-label="QR code">
+  <div>
+    <img id="qrimg" alt="QR code for this guide">
+    <p id="qrurl"></p>
+    <div class="acts" style="justify-content:center"><button id="qrclose" type="button">Close</button></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+  const COLORS = ['#b5402a', '#0f7c8c', '#d08a1e', '#5b4fa8', '#2e7d4f', '#c2557a', '#4a5a63'];
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const inline = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+  // Text lines -> HTML paragraphs and bullet lists
+  function md(lines) {
+    let out = '', list = false, para = [];
+    const flush = () => { if (para.length) { out += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } };
+    for (const l of lines) {
+      const t = l.trim();
+      if (/^[-*] /.test(t)) { flush(); if (!list) { out += '<ul>'; list = true; } out += '<li>' + inline(t.slice(2)) + '</li>'; continue; }
+      if (list) { out += '</ul>'; list = false; }
+      if (!t) flush(); else para.push(t);
+    }
+    flush(); if (list) out += '</ul>';
+    return out;
+  }
+
+  // content.md -> {title, intro, sections:[{name, items:[{name, lat, lng, link, body}]}]}
+  function parse(text) {
+    text = text.replace(/<!--[\s\S]*?-->/g, '');
+    const doc = { title: '', intro: [], sections: [] };
+    let sec = null, item = null;
+    for (const line of text.split(/\r?\n/)) {
+      let m;
+      if ((m = line.match(/^#\s+(.+)/))) { doc.title = m[1].trim(); continue; }
+      if ((m = line.match(/^##\s+(.+)/))) { sec = { name: m[1].trim(), items: [] }; doc.sections.push(sec); item = null; continue; }
+      if ((m = line.match(/^###\s+(.+)/))) {
+        if (!sec) { sec = { name: 'Places', items: [] }; doc.sections.push(sec); }
+        item = { name: m[1].trim(), body: [] }; sec.items.push(item); continue;
+      }
+      if (item && (m = line.match(/^\s*(location|sijainti)\s*:\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i))) { item.lat = +m[2]; item.lng = +m[3]; continue; }
+      if (item && (m = line.match(/^\s*(link|linkki)\s*:\s*(https?:\/\/\S+)/i))) { item.link = m[2]; continue; }
+      if (item) item.body.push(line); else if (!sec) doc.intro.push(line);
+    }
+    return doc;
+  }
+
+  function render(doc) {
+    document.title = doc.title || document.title;
+    $('title').textContent = doc.title || 'Tampere for visitors';
+    $('intro').innerHTML = md(doc.intro);
+
+    const map = L.map('map', { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+    }).addTo(map);
+
+    const markers = [], cards = {};
+    let html = '', filters = '<button type="button" aria-pressed="true" data-s="all">All</button>', n = 0;
+
+    doc.sections.forEach((s, si) => {
+      const color = COLORS[si % COLORS.length];
+      const hasPlaces = s.items.some(i => i.lat);
+      if (hasPlaces) filters += `<button type="button" aria-pressed="false" data-s="${si}"><i style="background:${color}"></i>${esc(s.name)}</button>`;
+      html += `<section data-s="${si}"><h2>${hasPlaces ? `<span class="dot" style="background:${color}"></span>` : ''}${esc(s.name)}</h2><div class="grid">`;
+      s.items.forEach(it => {
+        const id = 'p' + (n++);
+        const dir = it.lat ? `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lng}` : '';
+        html += `<article id="${id}"><h3>${esc(it.name)}</h3>${md(it.body)}<div class="acts">`
+          + (it.lat ? `<button type="button" data-show="${id}">Show on map</button><a class="go" href="${dir}" target="_blank" rel="noopener">Directions</a>` : '')
+          + (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">Website</a>` : '')
+          + `</div></article>`;
+        if (it.lat) {
+          const icon = L.divIcon({ className: '', html: `<div class="pin" style="background:${color}"></div>`, iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28] });
+          const mk = L.marker([it.lat, it.lng], { icon, title: it.name })
+            .bindPopup(`<b>${esc(it.name)}</b><br><a href="#${id}">Read more</a> · <a href="${dir}" target="_blank" rel="noopener">Directions</a>`);
+          mk.on('click', () => highlight(id));
+          markers.push({ mk, s: String(si) }); cards[id] = mk;
+        }
+      });
+      html += '</div></section>';
+    });
+
+    $('list').innerHTML = html;
+    $('filters').innerHTML = filters;
+
+    const group = L.featureGroup(markers.map(m => m.mk)).addTo(map);
+    const fit = () => group.getLayers().length && map.fitBounds(group.getBounds(), { padding: [30, 30], maxZoom: 15 });
+    // Fit to the city centre first (most places), not to far-away day trips
+    const city = markers.filter(m => m.mk.getLatLng().distanceTo([61.4978, 23.7610]) < 15000);
+    if (city.length) map.fitBounds(L.featureGroup(city.map(m => m.mk)).getBounds(), { padding: [30, 30], maxZoom: 15 }); else fit();
+
+    function highlight(id) {
+      document.querySelectorAll('article.on').forEach(a => a.classList.remove('on'));
+      const a = $(id); if (a) a.classList.add('on');
+    }
+
+    $('filters').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const s = b.dataset.s;
+      $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      group.clearLayers();
+      markers.filter(m => s === 'all' || m.s === s).forEach(m => group.addLayer(m.mk));
+      document.querySelectorAll('section[data-s]').forEach(sec => sec.hidden = !(s === 'all' || sec.dataset.s === s || !sec.querySelector('[data-show]')));
+      fit();
+    });
+
+    $('list').addEventListener('click', e => {
+      const b = e.target.closest('[data-show]'); if (!b) return;
+      const mk = cards[b.dataset.show];
+      highlight(b.dataset.show);
+      map.setView(mk.getLatLng(), 15);
+      mk.openPopup();
+      $('map').scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  // QR code of this page's own address, for printing
+  $('qrbtn').addEventListener('click', () => {
+    const url = location.href.split('#')[0];
+    const q = qrcode(0, 'M'); q.addData(url); q.make();
+    $('qrimg').src = q.createDataURL(10, 2);
+    $('qrurl').textContent = url;
+    $('qr').classList.add('open');
+  });
+  $('qrclose').addEventListener('click', () => $('qr').classList.remove('open'));
+  $('qr').addEventListener('click', e => { if (e.target === $('qr')) $('qr').classList.remove('open'); });
+
+  fetch('content.md', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(r.status); $('updated').textContent = r.headers.get('last-modified') ? 'Updated ' + new Date(r.headers.get('last-modified')).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : ''; return r.text(); })
+    .then(t => render(parse(t)))
+    .catch(err => { $('intro').innerHTML = ''; $('list').innerHTML = '<div class="err">The guide content could not be loaded (' + esc(String(err.message || err)) + '). If you opened this file directly from your computer, publish it first, for example on GitHub Pages.</div>'; });
+}
+</script>
+</body>
+</html>
