@@ -5,7 +5,7 @@
 
 # Tampere for visitors
 
-Welcome to Tampere! These are my personal tips for making the most of your visit, from the city centre to the lakes around it. Tap a place on the map or in the list to read more.
+Welcome to Tampere, dear Satakunta Air Wing guests! I'm happy to have you in our beautiful city. Tampere was founded in 1779 by the Tammerkoski rapids, between two great lakes, Näsijärvi and Pyhäjärvi, and grew into Finland's first industrial city. I love this city, and I made this guide so you can experience the very best of Tampere: my favourite saunas, restaurants, bars and places to explore. Tap a place on the map or in the list to read more.
 
 ## Must see
 
@@ -18,14 +18,36 @@ Climb the old tower on the world's highest gravel ridge for a view over both lak
 location: 61.5010, 23.7590
 Walk along the rapids that run through the city. The red-brick Finlayson factory area has museums, cafés and a cinema, all within a few minutes on foot.
 
-### Tampere Cathedral
-location: 61.4997, 23.7736
-Stone church from 1907 with striking frescoes by Hugo Simberg. Free entry, quiet and beautiful.
+### Plevna
+location: 61.5008, 23.7586
+link: https://www.plevna.fi/
+A brewery restaurant in the old Finlayson cotton mill, brewing its own beer since 1994. Try the award-winning **Siperia Stout** with hearty Finnish and German food.
 
-### Moomin Museum
-location: 61.4958, 23.7820
-link: https://www.muumimuseo.fi/en/
-The only Moomin museum in the world, with Tove Jansson's original drawings. Inside Tampere Hall.
+### Tampere Market Hall
+location: 61.4965, 23.7590
+The largest indoor market in the Nordics, from 1901. Good lunch spots and local treats, and one of the best places in the centre to buy **mustamakkara** to eat or take home.
+
+### Rajaportti sauna
+location: 61.5017, 23.7180
+Tampere calls itself the sauna capital of the world, and this is where to feel it: Finland's oldest public sauna still in use (1906), heated with wood. After the steam, cool off in the courtyard with the regulars.
+
+### Manse PP (Finnish baseball)
+location: 61.5114, 23.8066
+Try **pesäpallo**, Finland's own version of baseball, at Kauppi Stadium in summer. Manse PP plays in the top league, Superpesis, and has won Finnish championships in both men's and women's series.
+
+### Moro Sky Bar
+location: 61.4970, 23.7758
+link: https://www.raflaamo.fi/fi/ravintola/tampere/moro-sky-bar
+Cocktails on the top floor of one of Tampere's tallest buildings, next to the railway station. Come at sunset for the view.
+
+### Huber
+location: 61.4964, 23.7605
+link: http://www.ravintelihuber.fi/
+Steak house on Aleksis Kiven katu that ages its own meat. Mediterranean-style sharing plates and good grilling.
+
+### Mustamakkara
+location: 61.4942, 23.7612
+**Mustamakkara** is Tampere's own black sausage, made from pork, blood and crushed rye. Eat it hot with lingonberry jam, and do it like a local with a glass of milk. Buy it by weight from the kiosk at Laukontori market square, at the Market Hall, or go to the source at Tapola's Mustamakkarabaari.
 
 ## Saunas
 
@@ -315,6 +337,15 @@ A music venue in a historic red-brick building in the city centre (Puutarhakatu 
 location: 61.4956, 23.7638
 A small independent cinema in Kehräsaari by the rapids, showing mostly European quality films. Most films are in the original language with Finnish subtitles; check the site for screenings with English subtitles. Restaurant Daisy in the lobby serves snacks and cocktails.
 
+### Finlayson Art Area
+location: 61.5016, 23.7598
+A big summer art exhibition in the old Finlayson cotton factory area, usually from June to August. Paintings, prints, street art, photography, sculpture and installations by Finnish artists, and entry is free. Check the dates before you go.
+
+### Mältinranta Art Centre
+location: 61.5038, 23.7549
+link: https://maltinranta.fi/
+**Free art exhibitions** in two galleries of contemporary Finnish art, run by the Tampere Artists' Association in a former water treatment plant by the Tammerkoski rapids (Kuninkaankatu 2). Over 30 exhibitions a year, and local art for sale.
+
 ## Nature
 
 ### Find more trails and campfire sites
@@ -556,12 +587,14 @@ The capital is only about 1.5 hours away by direct train, with dozens of trains 
 ## Practical tips
 
 ### Getting around
-The city centre is walkable. Local buses and the tram are run by **Nysse**: pay with a contactless bank card when you board. Taxis can be ordered with the usual apps.
+The city centre is walkable. Local buses and the tram are run by **Nysse**: pay with a contactless bank card when you board. Taxis can be ordered with **Uber** or **Bolt**.
 
 ### Good to know
 - Tap water is excellent, no need to buy bottled water.
 - Most places accept cards; cash is rarely needed.
+- No need to tip unless you really want to, nobody expects it.
 - In the sauna, shower first. Swimwear rules vary, so check at the door.
+- **Wolt** is the best food delivery app.
 - Emergency number: **112**.
 
 ### More ideas
