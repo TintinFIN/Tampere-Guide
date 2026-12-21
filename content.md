@@ -7,6 +7,8 @@
 
 Welcome to Tampere, dear Satakunta Air Wing guests! I'm happy to have you in our beautiful city. Tampere was founded in 1779 by the Tammerkoski rapids, between two great lakes, Näsijärvi and Pyhäjärvi, and grew into Finland's first industrial city. I love this city, and I made this guide so you can experience the very best of Tampere: my favourite saunas, restaurants, bars and places to explore. Tap a place on the map or in the list to read more.
 
+**– Henry "TINTIN" Isojärvi**
+
 ## Must see
 
 ### Pyynikki observation tower
@@ -538,6 +540,10 @@ Finland's hot wings culture was born in Tampere: Siipiweikot served the country'
 location: 61.4979, 23.7537
 link: http://www.gastropub.net/kahdetkasvot/
 **Sahti** is an ancient Finnish farmhouse beer, brewed with juniper and unfiltered: cloudy, strong and sweetish. It is rare even in Finland, but Kievari Kahdet Kasvot on Kauppakatu serves it all year round.
+
+### Tallipihan Suklaapuoti chocolate shop
+location: 61.5036, 23.7539
+A charming chocolate shop in the Tallipiha Stable Yards, the restored 1880s stables of the Finlayson factory community (Kuninkaankatu 4). Pick your own box from almost 100 truffles and pralines at the counter, or grab liquorice, toffee and fudge. A perfect sweet souvenir to take home.
 
 ## Best of the region
 
