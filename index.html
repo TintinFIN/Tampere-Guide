@@ -163,9 +163,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
     let pc = 0;
     doc.sections.forEach((s, si) => {
       const hasPlaces = s.items.some(i => i.lat);
-      const color = hasPlaces ? COLORS[pc++ % COLORS.length] : '';
-      if (hasPlaces) filters += `<button type="button" aria-pressed="false" data-s="${si}"><i style="background:${color}"></i>${esc(s.name)}</button>`;
-      html += `<section data-s="${si}"><h2>${hasPlaces ? `<span class="dot" style="background:${color}"></span>` : ''}${esc(s.name)}</h2><div class="grid">`;
+      const hasReads = !hasPlaces && s.items.some(i => i.guide || i.route);
+      const color = hasPlaces ? COLORS[pc++ % COLORS.length] : hasReads ? '#0f3d4c' : '';
+      if (hasPlaces || hasReads) filters += `<button type="button" aria-pressed="false" data-s="${si}"><i style="background:${color}"></i>${esc(s.name)}</button>`;
+      html += `<section data-s="${si}"${hasPlaces || hasReads ? ' data-f' : ''}><h2>${hasPlaces || hasReads ? `<span class="dot" style="background:${color}"></span>` : ''}${esc(s.name)}</h2><div class="grid">`;
       s.items.forEach(it => {
         const id = 'p' + (n++);
         const dir = it.lat ? `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lng}` : '';
@@ -206,7 +207,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
       $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       group.clearLayers();
       markers.filter(m => s === 'all' || m.s === s).forEach(m => group.addLayer(m.mk));
-      document.querySelectorAll('section[data-s]').forEach(sec => sec.hidden = !(s === 'all' || sec.dataset.s === s || !sec.querySelector('[data-show]')));
+      document.querySelectorAll('section[data-s]').forEach(sec => sec.hidden = !(s === 'all' || sec.dataset.s === s || !sec.hasAttribute('data-f')));
       fit();
     });
 

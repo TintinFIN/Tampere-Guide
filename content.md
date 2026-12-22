@@ -51,7 +51,7 @@ Steak house on Aleksis Kiven katu that ages its own meat. Mediterranean-style sh
 location: 61.4942, 23.7612
 **Mustamakkara** is Tampere's own black sausage, made from pork, blood and crushed rye. Eat it hot with lingonberry jam, and do it like a local with a glass of milk. Buy it by weight from the kiosk at Laukontori market square, at the Market Hall, or go to the source at Tapola's Mustamakkarabaari.
 
-## Henry's guides
+## Guides
 
 ### Beer in Tampere
 guide: guides/beer.md
@@ -65,7 +65,6 @@ Mustamakkara, munkki, kuuma koira and the other tastes every visitor should try.
 guide: guides/local-sports.md
 Hockey derbies, pesäpallo and more: how to catch a game like a local.
 
-## Walking routes
 
 ### City history walk
 route: routes/history.md
