@@ -615,12 +615,12 @@ Worth the drive: a top-class art collection in a lakeside manor and a modern woo
 ### Serlachius museums, Mänttä
 location: 62.0268, 24.6265
 link: https://www.serlachius.fi/en/
-Art museum in a manor and a modern wooden pavilion by a lake. About 1 h 15 min by car from Tampere.
+A really good art museum in a manor and a modern wooden pavilion by a lake. Every summer they have some big artist exhibition. Their restaurant is amazing but you most likely need a reservation at least in weekends. About 1 h 15 min by car from Tampere.
 
 ### Sauna Village, Jämsä
 location: 61.9286, 25.3524
 link: https://saunakyla.fi/en/
-A full day of sauna culture: over 20 old smoke saunas from the 1700s to the 1940s, gathered in one village and still heated for visitors on summer Saturdays. About 2 h by car. Check the website for dates.
+A full day of sauna culture: over 20 old smoke saunas from the 1700s to the 1940s, gathered in one village and still heated for visitors on summer Saturdays. About 2 h by car. Check the website for dates. Go early as all smoke saunas are best just after they are ready.
 
 ### Hämeenlinna
 location: 61.0039, 24.4581

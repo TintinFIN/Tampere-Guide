@@ -45,6 +45,7 @@ Not even every local knows that Kuuma Koira is a sweet doughnut with a sausage i
 ## Where I would eat
 
 - A steak: Huber.
+- Good food and beer: Plevna
 - A bit finer dinner: Pons or Periscope.
 - Where I take my wife for dinner: Apaja or Bistro Bardot.
 - Pizza: Via Tribunali or Luca.
