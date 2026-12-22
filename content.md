@@ -130,7 +130,7 @@ Traditional wood-heated sauna by Lake Näsijärvi, with lake swimming all year r
 ### Tillikka
 location: 61.4981, 23.7629
 link: http://www.tillikka.fi/
-A Tampere legend on Hämeenkatu, named Tillikka since 1965 in a space that has served food since 1912. Classic Finnish dishes and schnitzel, plenty of small-brewery beers on tap. On weekend nights it turns into a lively late-night spot with DJs.
+A Tampere legend on Hämeenkatu, named Tillikka since 1965 in a space that has served food since 1912. Order **the best sautéed reindeer (poronkäristys) in town**, or other classic Finnish dishes and schnitzel, with plenty of small-brewery beers on tap. On weekend nights it turns into a lively late-night spot with DJs.
 
 ### Apaja
 location: 61.5030, 23.7723
@@ -161,11 +161,6 @@ Hot wings in the old red-brick Kehräsaari mill by the rapids, with a pirate-shi
 location: 61.4980, 23.7661
 link: https://ravintolapons.fi/
 A stylish rooftop restaurant on the 7th floor at Hämeenkatu 13, looking over the Tammerkoski rapids and the Hämeensilta bridge. Good for a business lunch or a long dinner with cocktails.
-
-### Viking restaurant Harald
-location: 61.4973, 23.7568
-link: https://ravintolaharald.fi/en/tampere
-Viking-themed food and drink on Hämeenkatu: hearty meat pans, a buffet and a proper Viking atmosphere.
 
 ### Lillan Hotel & Kök
 location: 61.4859, 23.7855
@@ -199,7 +194,7 @@ A Pispala classic since 1968, in an old milk shop on Pispalan valtatie. Laid-bac
 ### Coussicca
 location: 61.4966, 23.7890
 link: http://www.coussicca.com/
-A cosy local restaurant in the Kaleva district with generous portions of hearty European and Finnish food and a popular summer terrace.
+A cosy local restaurant in the Kaleva district with generous portions of hearty European and Finnish food and a popular summer terrace. Don't miss their **amazing mushroom soup**.
 
 ### Gastropub Tuulensuu
 location: 61.4990, 23.7523
@@ -231,6 +226,18 @@ A cosy, mostly vegetarian and vegan bistro on Hatanpään valtatie, south of the
 ### JJ's BBQ, Pirkkala
 location: 61.4655, 23.7227
 **The best BBQ in the region.** Smoke-focused American-style barbecue in neighbouring Pirkkala, from the award-winning JJ's BBQ family that started in Salo. Come hungry for smoked ribs, brisket and pulled pork with hearty sides and craft beer. About 15 minutes by car from the centre.
+
+### Hamptown Burger
+location: 61.4968, 23.7721
+**The best smash burgers in Tampere.** Thin, crispy-edged patties smashed on a hot griddle, close to the railway station.
+
+### Bistro Bardot
+location: 61.4958, 23.7637
+Classic European bistro cooking with a focus on fish and seafood, a quality wine list and cocktails, in Kehräsaari by the rapids. Opened in late 2026 by Hans Välimäki's team, the Tampere sister of the award-winning Bardot in Helsinki. One of the places where I take my wife for dinner.
+
+### Friends & Brgrs
+location: 61.4975, 23.7598
+My favourite fast burger joint in the city centre, by Keskustori. Quick, casual and always good.
 
 ## Bars
 
@@ -344,6 +351,10 @@ Sweet and savoury waffles in Tampere's smallest stone house, a roughly hundred-y
 ### Taverna – The Board Game Tavern
 location: 61.5002, 23.7710
 Finland's first board game café, on Rautatienkatu near the railway station. Pick from over 900 board and card games for a small table fee, with craft beer, coffee and simple street-food style bites. Great on a rainy evening.
+
+### Tallipihan kahvila
+location: 61.5030, 23.7553
+A cosy café in the old Tallipiha Stable Yards, by the Finlayson area. At lunchtime, have the **creamy salmon soup**. A **korvapuusti** (Finnish cinnamon bun) is always available.
 
 ## Culture
 
