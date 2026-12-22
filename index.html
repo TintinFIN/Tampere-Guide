@@ -46,6 +46,23 @@ footer button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;bord
 .leaflet-popup-content b{font-family:Archivo,sans-serif}
 .err{background:#fde8e4;color:#5a1a10;padding:16px;border-radius:12px;margin:16px 0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.acts .rd{background:var(--lake);border-color:var(--lake);color:#fff}
+#reader{position:fixed;inset:0;background:var(--bg);z-index:1500;overflow-y:auto;display:none}
+#reader.open{display:block}
+#reader .bar{position:sticky;top:0;z-index:600;background:var(--lake);color:#fff;display:flex;gap:10px;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(5vw,16px) 10px}
+#reader .bar button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;color:var(--lake);cursor:pointer}
+#reader .bar .loc{background:var(--brick);color:#fff;margin-left:auto}
+#rbody{max-width:760px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+#rbody h1{font:800 clamp(28px,7vw,42px)/1.1 Archivo,sans-serif;margin:8px 0 14px;max-width:none}
+#rbody h2{font:700 24px/1.2 Archivo,sans-serif;margin:28px 0 8px}
+#rbody h3{font:700 19px/1.25 Archivo,sans-serif;margin:20px 0 6px}
+#rbody p,#rbody ul{margin:0 0 12px}
+#rmap{height:48vh;min-height:280px;background:#cfdde2}
+.stop{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 12px;scroll-margin-top:80px;border:2px solid transparent}
+.stop.on{border-color:var(--brick)}
+.stop h2{display:flex;gap:10px;align-items:center;margin:0 0 6px!important;font-size:20px!important}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font:700 15px Inter,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.me{width:18px;height:18px;border-radius:50%;background:#1f6fe0;border:3px solid #fff;box-shadow:0 0 0 6px rgba(31,111,224,.25)}
 @media print{#map,nav,footer button{display:none}}
 </style>
 </head>
@@ -62,6 +79,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
   <a href="https://forms.gle/bHVjpMAV9QAoUcaM6" target="_blank" rel="noopener" style="color:var(--lake);font-weight:600">Report a problem or broken link</a>
   <button id="qrbtn" type="button">Show QR code</button>
 </footer>
+<div id="reader" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+  <div class="bar"><button id="rback" type="button">&larr; Back to the guide</button><button id="rloc" class="loc" type="button" hidden>Show my location</button></div>
+  <div id="rmap" hidden></div>
+  <div id="rbody"></div>
+</div>
 <div id="qr" role="dialog" aria-modal="true" aria-label="QR code">
   <div>
     <img id="qrimg" alt="QR code for this guide">
@@ -82,17 +104,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
-  // Text lines -> HTML paragraphs and bullet lists
+  // Text lines -> HTML paragraphs and bullet lists (indent a "- " line with a tab or 2 spaces to nest it)
   function md(lines) {
-    let out = '', list = false, para = [];
+    let out = '', depth = 0, para = [];
     const flush = () => { if (para.length) { out += '<p>' + inline(para.join(' ')) + '</p>'; para = []; } };
+    const close = to => { while (depth > to) { out += '</li></ul>'; depth--; } };
     for (const l of lines) {
       const t = l.trim();
-      if (/^[-*] /.test(t)) { flush(); if (!list) { out += '<ul>'; list = true; } out += '<li>' + inline(t.slice(2)) + '</li>'; continue; }
-      if (list) { out += '</ul>'; list = false; }
+      const m = l.match(/^([ \t]*)[-*] /);
+      if (m) {
+        flush();
+        const lvl = Math.min(depth + 1, 1 + Math.floor(m[1].replace(/\t/g, '  ').length / 2));
+        if (lvl > depth) { out += '<ul>'; depth = lvl; } else { close(lvl); out += '</li>'; }
+        out += '<li>' + inline(t.slice(2));
+        continue;
+      }
+      close(0);
       if (!t) flush(); else para.push(t);
     }
-    flush(); if (list) out += '</ul>';
+    flush(); close(0);
     return out;
   }
 
@@ -111,6 +141,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
       }
       if (item && (m = line.match(/^\s*(location|sijainti)\s*:\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i))) { item.lat = +m[2]; item.lng = +m[3]; continue; }
       if (item && (m = line.match(/^\s*(link|linkki)\s*:\s*(https?:\/\/\S+)/i))) { item.link = m[2]; continue; }
+      if (item && (m = line.match(/^\s*(guide|opas|route|reitti)\s*:\s*([\w\-\/]+\.md)\s*$/i))) { item[/^(guide|opas)$/i.test(m[1]) ? 'guide' : 'route'] = m[2]; continue; }
       if (item) item.body.push(line); else if (!sec) doc.intro.push(line);
     }
     return doc;
@@ -129,9 +160,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
     const markers = [], cards = {};
     let html = '', filters = '<button type="button" aria-pressed="true" data-s="all">All</button>', n = 0;
 
+    let pc = 0;
     doc.sections.forEach((s, si) => {
-      const color = COLORS[si % COLORS.length];
       const hasPlaces = s.items.some(i => i.lat);
+      const color = hasPlaces ? COLORS[pc++ % COLORS.length] : '';
       if (hasPlaces) filters += `<button type="button" aria-pressed="false" data-s="${si}"><i style="background:${color}"></i>${esc(s.name)}</button>`;
       html += `<section data-s="${si}"><h2>${hasPlaces ? `<span class="dot" style="background:${color}"></span>` : ''}${esc(s.name)}</h2><div class="grid">`;
       s.items.forEach(it => {
@@ -139,6 +171,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
         const dir = it.lat ? `https://www.google.com/maps/dir/?api=1&destination=${it.lat},${it.lng}` : '';
         html += `<article id="${id}"><h3>${esc(it.name)}</h3>${md(it.body)}<div class="acts">`
           + (it.lat ? `<button type="button" data-show="${id}">Show on map</button><a class="go" href="${dir}" target="_blank" rel="noopener">Directions</a>` : '')
+          + (it.guide ? `<a class="rd" href="#guide/${esc(it.guide.replace(/\.md$/, ''))}">Read the guide</a>` : '')
+          + (it.route ? `<a class="rd" href="#route/${esc(it.route.replace(/\.md$/, ''))}">Start the walk</a>` : '')
           + (it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">Website</a>` : '')
           + `</div></article>`;
         if (it.lat) {
@@ -185,6 +219,112 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--brick);outline-offs
       $('map').scrollIntoView({ behavior: 'smooth' });
     });
   }
+
+  // ---- Henry's guides and walking routes (open on their own page via #guide/... or #route/...) ----
+  // Guide file: free text. "# Title", "## Heading", "### Subheading", paragraphs, "- " lists, **bold**, [link](url)
+  function mdDoc(text) {
+    text = text.replace(/<!--[\s\S]*?-->/g, '');
+    let out = '', buf = [];
+    const flush = () => { if (buf.length) { out += md(buf); buf = []; } };
+    for (const line of text.split(/\r?\n/)) {
+      const m = line.match(/^(#{1,3})\s+(.+)/);
+      if (m) { flush(); const h = m[1].length; out += `<h${h}${h === 1 ? ' id="rtitle"' : ''}>${inline(m[2].trim())}</h${h}>`; }
+      else buf.push(line);
+    }
+    flush();
+    return out;
+  }
+  // Route file: "# Title", intro text, then one "## Stop name" per stop with "location: lat, lng",
+  // optional "via: lat, lng" lines (bends the line towards the next stop) and the commentary.
+  function parseRoute(text) {
+    text = text.replace(/<!--[\s\S]*?-->/g, '');
+    const r = { title: '', intro: [], stops: [] };
+    let st = null;
+    for (const line of text.split(/\r?\n/)) {
+      let m;
+      if ((m = line.match(/^#\s+(.+)/))) { r.title = m[1].trim(); continue; }
+      if ((m = line.match(/^##\s+(.+)/))) { st = { name: m[1].trim(), body: [], via: [] }; r.stops.push(st); continue; }
+      if (st && (m = line.match(/^\s*(location|sijainti)\s*:\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i))) { st.lat = +m[2]; st.lng = +m[3]; continue; }
+      if (st && (m = line.match(/^\s*via\s*:\s*(-?[\d.]+)\s*,\s*(-?[\d.]+)/i))) { st.via.push([+m[1], +m[2]]); continue; }
+      if (st) st.body.push(line); else r.intro.push(line);
+    }
+    return r;
+  }
+
+  let rmap = null, rlayer = null, meMk = null, watchId = null;
+  function closeReader() {
+    $('reader').classList.remove('open'); document.body.style.overflow = '';
+    if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    if (meMk) { meMk.remove(); meMk = null; }
+    $('rloc').textContent = 'Show my location';
+  }
+  function openFromHash() {
+    const m = location.hash.match(/^#(guide|route)\/([\w\-\/]+)$/);
+    if (!m) { closeReader(); return; }
+    const kind = m[1], file = m[2] + '.md';
+    $('rbody').innerHTML = '<p>Loading…</p>';
+    $('rmap').hidden = kind !== 'route'; $('rloc').hidden = kind !== 'route';
+    $('reader').classList.add('open'); $('reader').scrollTop = 0; document.body.style.overflow = 'hidden';
+    fetch(file, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(t => kind === 'guide' ? showGuide(t) : showRoute(t))
+      .catch(err => { $('rbody').innerHTML = `<div class="err">Could not load ${esc(file)} (${esc(String(err.message || err))}).</div>`; });
+  }
+  function showGuide(t) { $('rbody').innerHTML = mdDoc(t); }
+  function showRoute(t) {
+    const r = parseRoute(t);
+    const stops = r.stops.filter(s => s.lat);
+    let html = `<h1 id="rtitle">${inline(r.title || 'Walking route')}</h1>${md(r.intro)}`;
+    r.stops.forEach((s, i) => {
+      html += `<div class="stop" id="st${i}"><h2><span class="num">${i + 1}</span>${inline(s.name)}</h2>${md(s.body)}<div class="acts">`
+        + (s.lat ? `<button type="button" data-stop="${i}">Show on map</button><a class="go" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lng}&travelmode=walking" target="_blank" rel="noopener">Walk here</a>` : '')
+        + '</div></div>';
+    });
+    $('rbody').innerHTML = html;
+    if (!rmap) {
+      rmap = L.map('rmap', { scrollWheelZoom: false });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(rmap);
+    }
+    if (rlayer) rlayer.remove();
+    rlayer = L.featureGroup().addTo(rmap);
+    const path = [];
+    stops.forEach(s => { path.push([s.lat, s.lng]); s.via.forEach(v => path.push(v)); });
+    L.polyline(path, { color: '#b5402a', weight: 5, opacity: .8, dashArray: '2 10', lineCap: 'round' }).addTo(rlayer);
+    const mks = {};
+    r.stops.forEach((s, i) => {
+      if (!s.lat) return;
+      const icon = L.divIcon({ className: '', html: `<div class="num">${i + 1}</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] });
+      mks[i] = L.marker([s.lat, s.lng], { icon, title: s.name }).bindPopup(`<b>${i + 1}. ${esc(s.name)}</b><br><a href="#" data-goto="${i}">Read more</a>`).addTo(rlayer);
+      mks[i].on('click', () => mark(i));
+    });
+    setTimeout(() => { rmap.invalidateSize(); if (path.length) rmap.fitBounds(rlayer.getBounds(), { padding: [30, 30], maxZoom: 16 }); }, 50);
+    function mark(i) { document.querySelectorAll('.stop.on').forEach(x => x.classList.remove('on')); const e = $('st' + i); if (e) e.classList.add('on'); }
+    $('rbody').onclick = e => {
+      const b = e.target.closest('[data-stop]'); if (!b) return;
+      const i = +b.dataset.stop; mark(i); rmap.setView(mks[i].getLatLng(), 17); mks[i].openPopup();
+      $('reader').scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    $('rmap').onclick = e => {
+      const a = e.target.closest('[data-goto]'); if (!a) return;
+      e.preventDefault(); const i = +a.dataset.goto; mark(i); $('st' + i).scrollIntoView({ behavior: 'smooth' });
+    };
+  }
+  $('rloc').addEventListener('click', () => {
+    if (!navigator.geolocation) { $('rloc').textContent = 'Location not available'; return; }
+    if (watchId !== null) { if (meMk) rmap.setView(meMk.getLatLng(), 17); return; }
+    $('rloc').textContent = 'Finding you…';
+    watchId = navigator.geolocation.watchPosition(p => {
+      const ll = [p.coords.latitude, p.coords.longitude];
+      if (!meMk) { meMk = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: 'You are here', zIndexOffset: 1000 }).addTo(rmap); rmap.setView(ll, 16); }
+      else meMk.setLatLng(ll);
+      $('rloc').textContent = 'Centre on me';
+    }, () => { $('rloc').textContent = 'Location not available'; watchId = null; }, { enableHighAccuracy: true });
+  });
+  $('rback').addEventListener('click', () => {
+    history.replaceState(null, '', location.pathname + location.search); closeReader();
+  });
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
 
   // QR code of this page's own address, for printing
   $('qrbtn').addEventListener('click', () => {

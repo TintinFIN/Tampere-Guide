@@ -51,6 +51,30 @@ Steak house on Aleksis Kiven katu that ages its own meat. Mediterranean-style sh
 location: 61.4942, 23.7612
 **Mustamakkara** is Tampere's own black sausage, made from pork, blood and crushed rye. Eat it hot with lingonberry jam, and do it like a local with a glass of milk. Buy it by weight from the kiosk at Laukontori market square, at the Market Hall, or go to the source at Tapola's Mustamakkarabaari.
 
+## Henry's guides
+
+### Beer in Tampere
+guide: guides/beer.md
+From Plevna's Siperia Stout to old Finnish sahti: how I would drink my way through Tampere.
+
+### Eat like a local
+guide: guides/food.md
+Mustamakkara, munkki, kuuma koira and the other tastes every visitor should try.
+
+### Tampere sports
+guide: guides/local-sports.md
+Hockey derbies, pesäpallo and more: how to catch a game like a local.
+
+## Walking routes
+
+### City history walk
+route: routes/history.md
+About 3 km through 250 years of Tampere, from the market square to the old factories by the rapids. Numbered stops with my commentary, and your own location on the map.
+
+### Civil War 1918 walk
+route: routes/civil-war-1918.md
+About 6.5 km following the Battle of Tampere, the biggest battle of the Finnish Civil War, along the city's official 1918 route.
+
 ## Saunas
 
 ### Sauna Restaurant Kuuma
@@ -205,6 +229,10 @@ location: 61.4838, 23.7627
 link: https://www.bistrovilja.fi/
 A cosy, mostly vegetarian and vegan bistro on Hatanpään valtatie, south of the centre: organic soups, salads, focaccia and a lunch buffet. Open Tue to Sat.
 
+### JJ's BBQ, Pirkkala
+location: 61.4655, 23.7227
+**The best BBQ in the region.** Smoke-focused American-style barbecue in neighbouring Pirkkala, from the award-winning JJ's BBQ family that started in Salo. Come hungry for smoked ribs, brisket and pulled pork with hearty sides and craft beer. About 15 minutes by car from the centre.
+
 ## Bars
 
 ### Plevna
@@ -277,6 +305,14 @@ A relaxed pub in the old school cafeteria of the Nekala Cultural Centre (Lounaan
 ### Onda – Music & Arts Café
 location: 61.4985, 23.7682
 By day a coffee and vinyl café, in the evening a cosy bar with cocktails and DJ sets among the record bins and art. Open late from Tuesday to Saturday.
+
+### Atmos Brewing & Taproom
+location: 61.5034, 23.7751
+A craft brewery and taproom in Tammela (Erkkilänkatu 11B), where the beer is brewed just a few metres from the taps. Order a tasting set to try what's fresh, or book a brewery tour to hear how it's made.
+
+### Pyynikin Brewhouse
+location: 61.4970, 23.7660
+The city-centre brewpub of Pyynikin, a Tampere craft brewery founded in 2012 whose beers have won international gold medals (Verkatehtaankatu 2). A relaxed, lively spot for local craft beer, with hearty food like ribs and sausages, and a terrace in summer.
 
 ## Cafés
 
